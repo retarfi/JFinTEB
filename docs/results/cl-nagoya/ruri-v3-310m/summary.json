@@ -1,35 +1,32 @@
 {
     "Classification": {
         "chabsa_classification": {
-            "macro_f1": 0.9556142047087721
+            "macro_f1": 0.9509420157307481
         },
         "economy_watchers_survey_domain": {
-            "macro_f1": 0.7709091087324079
+            "macro_f1": 0.7657257101775
         },
         "economy_watchers_survey_horizon": {
-            "macro_f1": 0.8304355231076617
+            "macro_f1": 0.8309452262533061
         },
         "economy_watchers_survey_sentiment": {
-            "macro_f1": 0.5390857732326084
-        },
-        "multifin_ja": {
-            "macro_f1": 0.5303362027499958
+            "macro_f1": 0.5351036824945529
         },
         "wikinews_classification": {
-            "macro_f1": 0.9434057083950776
+            "macro_f1": 0.927064548447116
         },
         "industry17": {
-            "macro_f1": 0.7218826382663545
+            "macro_f1": 0.7440452887703526
         }
     },
     "Clustering": {
         "economy_watchers_survey_reason": {
-            "v_measure_score": 0.26420606052036866
+            "v_measure_score": 0.26392339887048843
         }
     },
     "Retrieval": {
         "jafin": {
-            "ndcg@10": 0.8526800723504401
+            "ndcg@10": 0.8529910857430336
         },
         "pfmt_bench_fin_ja": {
             "ndcg@10": 0.9566872561986145
@@ -38,7 +35,7 @@
             "ndcg@10": 0.931355416267208
         },
         "wikipedia_retrieval": {
-            "ndcg@10": 0.9671761810745944
+            "ndcg@10": 0.9675058684317309
         }
     }
 }

@@ -13,6 +13,7 @@ JFinTEB is a financial benchmark for evaluating Japanese text embedding models.
 This is an easy-to-use evaluation script designed for JFinTEB evaluation.
 
 JFinTEB leaderboard is [here](leaderboard.md). If you would like to submit your model, please refer to the [submission guideline](submission.md).
+The leaderboard was re-measured in 1.0.1 after an embedding-cache fix; see [CHANGELOG.md](CHANGELOG.md).
 
 ## Quick start
 
@@ -52,6 +53,9 @@ poetry run python -m jfinteb \
 
 > [!NOTE]
 > If you want to log model predictions to further analyze the performance of your model, you may want to use `--log_predictions true` to enable all evaluators to log predictions. It is also available to set whether to log in the config of evaluators.
+
+> [!NOTE]
+> **Embedding caches.** With `--save_dir`, embeddings are cached under `<save_dir>/cache/<task>/` and reused when `--overwrite_cache` is false. Up to 1.0.0, caches of tensor-output embedders (any `torch_dtype` in `model_kwargs`, and every embedder once a retrieval task has run) were written with `torch.save` but read back as raw arrays. A second run in the same `save_dir` therefore failed or silently used wrong embeddings. A first run was not affected. Since 1.0.1, caches carry a `.meta.json` file (shape, dtype and a hash of the texts, prefix and encode options), and a cache that does not match is re-encoded. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Multi-GPU support
 
