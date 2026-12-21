@@ -168,7 +168,9 @@ class TextEmbedder(ABC):
         stored = json.loads(meta_path.read_text())
         mismatch = [k for k in meta if stored.get(k) != meta[k]]
         if mismatch:
-            logger.warning(f"Cache {cache_path} does not match the current inputs ({', '.join(mismatch)}); re-encoding")
+            logger.warning(
+                f"Cache {cache_path} does not match the current inputs ({', '.join(mismatch)}); re-encoding"
+            )
             return None
         disk_dtype = np.dtype(meta["disk_dtype"])
         expected = int(np.prod(shape)) * disk_dtype.itemsize

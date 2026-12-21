@@ -175,8 +175,9 @@ def test_evaluator_reuse_gives_same_scores(tmp_path):
             return torch.from_numpy(out) if self.convert_to_tensor else out
 
     def run(emb):
-        cls = ClassificationEvaluator(DummyClassificationDataset(), DummyClassificationDataset(),
-                                      DummyClassificationDataset(), prefix="p: ")
+        cls = ClassificationEvaluator(
+            DummyClassificationDataset(), DummyClassificationDataset(), DummyClassificationDataset(), prefix="p: "
+        )
         ret = RetrievalEvaluator(DummyQueryDataset(), DummyQueryDataset(), DummyDocDataset(), query_prefix="q: ")
         return [ev(emb, cache_dir=tmp_path / name).details for name, ev in (("cls", cls), ("ret", ret))]
 
@@ -199,7 +200,7 @@ def test_real_embedders_write_reuse_equal(tmp_path, cls_name, model_kwargs):
     cls = {"SentenceBertEmbedder": SentenceBertEmbedder, "TransformersEmbedder": TransformersEmbedder}[cls_name]
     kw = {"device": "cpu"} if cls is not TransformersEmbedder else {}
     emb = cls(TINY, model_kwargs=dict(model_kwargs) if model_kwargs else None, **kw)
-    for tensor_mode in ([False, True] if model_kwargs is None else [True]):
+    for tensor_mode in [False, True] if model_kwargs is None else [True]:
         if tensor_mode:
             emb.set_output_tensor()  # as RetrievalEvaluator does
         first, second = write_then_reuse(emb, tmp_path / f"{tensor_mode}.bin")
@@ -207,7 +208,9 @@ def test_real_embedders_write_reuse_equal(tmp_path, cls_name, model_kwargs):
 
 
 def test_dp_sbert_write_reuse_equal(tmp_path):
-    from jfinteb.embedders.data_parallel_sbert_embedder import DataParallelSentenceBertEmbedder
+    from jfinteb.embedders.data_parallel_sbert_embedder import (
+        DataParallelSentenceBertEmbedder,
+    )
 
     emb = DataParallelSentenceBertEmbedder(TINY, model_kwargs={"torch_dtype": "float16"})
     first, second = write_then_reuse(emb, tmp_path / "x.bin")
@@ -229,4 +232,3 @@ def test_openai_write_reuse_equal(tmp_path, mocker, tensor):
         emb.set_output_tensor()
     first, second = write_then_reuse(emb, tmp_path / "x.bin")
     assert_same(first, second, emb)
-
